@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffebc3">
+  <title>山野数独 · Alpine Sudoku</title>
+  <meta name="description" content="在湖畔安静地解一道数独。四档难度、每日挑战、逻辑提示与收藏卡。">
+  <link rel="icon" href="./assets/crest.svg">
+  <link rel="preload" as="image" href="./assets/lake.webp">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./engine.js"></script>
+  <script defer src="./puzzles.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="assets/crest.svg" alt=""><div>山野数独<small>ALPINE SUDOKU</small></div></div>
+    <nav>
+      <button id="daily" aria-label="每日挑战" title="每日挑战"><i data-icon="calendar"></i><span>每日挑战</span></button>
+      <button id="album" aria-label="成就册" title="成就册"><i data-icon="trophy"></i><span>成就册</span></button>
+      <button id="sound" aria-label="音效"></button>
+      <button id="settings" aria-label="设置与玩法" title="设置与玩法"><i data-icon="settings"></i></button>
+    </nav>
+  </header>
+  <main>
+    <section class="game" aria-label="数独">
+      <div class="board" id="board" role="group" aria-label="九宫格棋盘"></div>
+      <div class="status">
+        <button id="level" aria-label="选择难度"></button>
+        <div class="clock"><i data-icon="timer"></i><span id="timer">00:00</span>
+          <button id="pause" aria-label="暂停" title="暂停 (空格)"><i data-icon="pause"></i></button>
+        </div>
+      </div>
+      <div class="progress">
+        <div><span id="progressLabel">解题进度</span><strong id="progressCount"></strong></div>
+        <div class="track"><div id="fill"></div></div>
+      </div>
+      <div class="tools">
+        <button id="undo" title="撤销 (Ctrl + Z)"><i data-icon="undo"></i>撤销</button>
+        <button id="erase" title="擦除 (Backspace)"><i data-icon="erase"></i>擦除</button>
+        <button id="note" title="笔记 (N)" aria-pressed="false"><i data-icon="pencil"></i>笔记</button>
+        <button id="hint" title="提示 (H)"><i data-icon="bulb"></i>提示</button>
+      </div>
+      <div class="pad" id="pad" aria-label="数字键盘"></div>
+      <button id="new" class="primary"><i data-icon="plus"></i>新游戏</button>
+    </section>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+  <output id="toast" role="status"></output>
+</body>
+</html>
